@@ -1,19 +1,19 @@
 name: Cleanup Old Deployments
 
 on:
-  schedule:
-    # 每天凌晨 2 点执行一次清理
-    - cron: '0 2 * * *'
-  workflow_dispatch: # 允许手动触发
+  workflow_dispatch: # 手动触发
+
+# 关键：必须声明 deployments 写权限
+permissions:
+  deployments: write
 
 jobs:
-  delete-old-deployments:
+  delete-deployments:
     runs-on: ubuntu-latest
     steps:
-      - name: Delete old deployments
+      - name: Delete deployments
         uses: strumwolf/delete-deployment-environment@v2
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }} # 有了上面的 permissions，这里用 GITHUB_TOKEN 就够了
           environment: github-pages
-          # 只保留最近的 5 条记录，删除其余的
-          maxDeployments: 5 
+          onlyRemoveDeployments: true # 只删除部署记录，不删除 environment 本身
