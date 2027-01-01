@@ -1,0 +1,494 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" style="--qing-volume: ' 卷'">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <meta http-equiv="Cache-Control" content="no-siteapp">
+    <meta http-equiv="Cache-Control" content="no-transform">
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta name="apple-mobile-web-app-capable" content="一个点">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="format-detection" content="telephone=no,email=no,adress=no">
+    <meta name="browsermode" content="application">
+    <meta name="screen-orientation" content="portrait">
+    <link rel="dns-prefetch" href="http://onepoint.link">
+    <link rel="canonical" href="http://onepoint.link/2023/03/31/activity/2022%E7%AC%AC%E5%9B%9B%E5%B1%8A%E5%85%A8%E7%90%83%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%A7%E8%B5%9B%E8%B5%9B%E9%81%931/index/">
+<meta name="description" content="官网链接：第四届全球数据库大赛赛道1：云原生共享内存数据库性能优化 最终结果 QPS：百万级别 初赛 初赛要求实现一个支持远程内存池的高性能数据库。我们提供以下的运行环境（共两个节点：节点 A 和节点 B。节点 A 包含 16 vCPU和 8 GB内存，节点B 包含 4 vCPU 和 32 GB 的远程内存池，节点 A">
+<meta name="keywords" content="Cloud Native, Database, RDMA">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="一个点">
+<meta property="og:url" content="http://onepoint.link/2023/03/31/activity/2022%E7%AC%AC%E5%9B%9B%E5%B1%8A%E5%85%A8%E7%90%83%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%A7%E8%B5%9B%E8%B5%9B%E9%81%931/index/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="第四届全球数据库大赛赛道1：云原生共享内存数据库性能优化">
+<meta property="og:description" content="官网链接：第四届全球数据库大赛赛道1：云原生共享内存数据库性能优化 最终结果 QPS：百万级别 初赛 初赛要求实现一个支持远程内存池的高性能数据库。我们提供以下的运行环境（共两个节点：节点 A 和节点 B。节点 A 包含 16 vCPU和 8 GB内存，节点B 包含 4 vCPU 和 32 GB 的远程内存池，节点 A">
+<meta property="og:image" content="http://onepoint.link/images/activity/2022%E7%AC%AC%E5%9B%9B%E5%B1%8A%E5%85%A8%E7%90%83%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%A7%E8%B5%9B%E8%B5%9B%E9%81%931/featured.jpeg">
+<meta name="twitter:title" content="第四届全球数据库大赛赛道1：云原生共享内存数据库性能优化">
+<meta name="twitter:description" content="官网链接：第四届全球数据库大赛赛道1：云原生共享内存数据库性能优化 最终结果 QPS：百万级别 初赛 初赛要求实现一个支持远程内存池的高性能数据库。我们提供以下的运行环境（共两个节点：节点 A 和节点 B。节点 A 包含 16 vCPU和 8 GB内存，节点B 包含 4 vCPU 和 32 GB 的远程内存池，节点 A">
+<meta name="twitter:image" content="http://onepoint.link/images/activity/2022%E7%AC%AC%E5%9B%9B%E5%B1%8A%E5%85%A8%E7%90%83%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%A7%E8%B5%9B%E8%B5%9B%E9%81%931/featured.jpeg">
+<meta property="article:published_time" content="2023-03-31T16:00:00.000Z">
+<meta property="article:modified_time" content="2023-03-31T16:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"第四届全球数据库大赛赛道1：云原生共享内存数据库性能优化","url":"http://onepoint.link/2023/03/31/activity/2022%E7%AC%AC%E5%9B%9B%E5%B1%8A%E5%85%A8%E7%90%83%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%A7%E8%B5%9B%E8%B5%9B%E9%81%931/index/","description":"官网链接：第四届全球数据库大赛赛道1：云原生共享内存数据库性能优化 最终结果 QPS：百万级别 初赛 初赛要求实现一个支持远程内存池的高性能数据库。我们提供以下的运行环境（共两个节点：节点 A 和节点 B。节点 A 包含 16 vCPU和 8 GB内存，节点B 包含 4 vCPU 和 32 GB 的远程内存池，节点 A","image":"http://onepoint.link/images/activity/2022%E7%AC%AC%E5%9B%9B%E5%B1%8A%E5%85%A8%E7%90%83%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%A7%E8%B5%9B%E8%B5%9B%E9%81%931/featured.jpeg","datePublished":"2023-03-31T16:00:00.000Z","dateModified":"2023-03-31T16:00:00.000Z","author":{"@type":"Person","name":"yi-ge-dian"}}</script>
+
+
+<meta name="robots" content="all" />
+<meta name="google" content="all" />
+<meta name="googlebot" content="all" />
+<meta name="verify" content="all" />
+
+
+
+    <!--Title-->
+
+
+
+<title>第四届全球数据库大赛赛道1：云原生共享内存数据库性能优化 | 一个点</title>
+
+
+    <link rel="alternate" href="/atom.xml" title="一个点" type="application/atom+xml">
+
+
+    <link rel="icon" href="/images/favicon.ico">
+
+    
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/bootstrap.min.css?rev=5.3.9.css">
+<link rel="stylesheet" href="/css/font-awesome.min.css?rev=7.3.1.css">
+<link rel="stylesheet" href="/css/style.css?rev=@@hash.css">
+
+
+
+
+
+    
+
+
+
+
+	<script>
+		(function(i, s, o, g, r, a, m) {
+		    i['GoogleAnalyticsObject'] = r;
+		    i[r] = i[r] || function() {
+		        (i[r].q = i[r].q || []).push(arguments)
+		    }, i[r].l = 1 * new Date();
+		    a = s.createElement(o),
+		    m = s.getElementsByTagName(o)[0];
+		    a.async = 1;
+		    a.src = g;
+		    m.parentNode.insertBefore(a, m)
+		})(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
+		ga('create', 'G-TDQ2MTLS2V', 'auto');
+		ga('send', 'pageview');
+	</script>
+
+
+
+    
+
+    <script>
+        (function() {
+            var savedMode = localStorage.getItem('qing_theme_mode');
+            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedMode === 'dark' || (savedMode !== 'light' && prefersDark)) {
+                document.documentElement.classList.add('dark-mode');
+            }
+        })();
+    </script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<!--[if lte IE 8]>
+<style>
+    html{ font-size: 1em }
+</style>
+<![endif]-->
+<!--[if lte IE 9]>
+<div style="ie">请更新浏览器以获得更好的阅读体验。</div>
+<![endif]-->
+
+
+<body class="reading-page">
+    
+
+
+<header class="main-header">
+    <div class="main-header-box">
+        <div class="branding">
+            <a class="site-title" href="/">一个点</a>
+            <p>万物皆有裂痕，那是光照进来的地方。</p>
+        </div>
+        
+        <a class="header-avatar" href="/" title="yi-ge-dian">
+            <img src="/images/avatar.jpg" alt="yi-ge-dian">
+        </a>
+        
+    </div>
+</header>
+
+    <nav class="main-navigation">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="navbar-header"><button type="button" class="nav-toggle-button collapsed float-end" aria-controls="main-menu" aria-expanded="false" aria-label="菜单" id="mnav">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <a class="navbar-brand" href="/">一个点</a>
+                </div>
+                <div class="collapse navbar-collapse" id="main-menu">
+                    <ul class="menu">
+                        
+                            <li role="presentation" class="text-md-center">
+                                <a href="/"><i class="fa fa-home"></i>首页</a>
+                            </li>
+                        
+                            <li role="presentation" class="text-md-center">
+                                <a href="/archives/"><i class="fa fa-archive"></i>归档</a>
+                            </li>
+                        
+                            <li role="presentation" class="text-md-center">
+                                <a href="/atom.xml"><i class="fa fa-rss"></i>订阅</a>
+                            </li>
+                        
+                        <li role="presentation" class="text-md-center theme-menu-container">
+                            <a href="javascript:void(0);" id="theme-menu-trigger"><i class="fa fa-desktop" id="theme-menu-icon"></i>主题</a>
+                            <ul class="theme-dropdown" style="width: 140px; left: 50%; margin-left: -70px; text-align: center; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                                <li><a href="javascript:void(0);" class="theme-option" data-mode="auto"><i class="fa fa-desktop"></i> 跟随系统</a></li>
+                                <li><a href="javascript:void(0);" class="theme-option" data-mode="light"><i class="fa fa-sun-o"></i> 浅色模式</a></li>
+                                <li><a href="javascript:void(0);" class="theme-option" data-mode="dark"><i class="fa fa-moon-o"></i> 深色模式</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+    <section class="content-wrap">
+        <div class="container">
+            <div class="row page-layout">
+                <main class="col-md-8 main-content m-post">
+                    <p id="process"></p>
+<article class="post">
+    <div class="post-head">
+        <h1 id="第四届全球数据库大赛赛道1：云原生共享内存数据库性能优化" class="s-title tac">
+            <span>
+                
+                    第四届全球数据库大赛赛道1：云原生共享内存数据库性能优化
+                
+            </span>
+        </h1>
+        <div class="post-meta">
+    
+    
+    
+    
+    
+    
+    <span class="categories-meta fa-wrap zhui-category-wrapper">
+        <i class="fa fa-book"></i>
+        <a href="/categories/%E6%B4%BB%E5%8A%A8/">
+            【 活动 】
+        </a>
+    </span>
+    
+
+    
+    <span class="fa-wrap">
+        <span class="tags-meta">
+            
+                
+                
+                    <a href="/tags/Cloud-Native/" title='Cloud Native' class="zhui-tag-wrapper">
+                        <div class="zhui-tag-body">Cloud Native</div>
+                    </a>
+                
+                    <a href="/tags/Database/" title='Database' class="zhui-tag-wrapper">
+                        <div class="zhui-tag-body">Database</div>
+                    </a>
+                
+                    <a href="/tags/RDMA/" title='RDMA' class="zhui-tag-wrapper">
+                        <div class="zhui-tag-body">RDMA</div>
+                    </a>
+                
+            
+        </span>
+    </span>
+    
+
+    
+        
+        <span class="fa-wrap zhui-date-wrapper">
+            
+            
+            
+            <span class="seal">卯</span>
+            <i class="fa fa-calendar"></i>
+            <span class="date-meta">2023/04/01</span>
+        </span>
+        
+            <span class="fa-wrap">
+                <i class="fa fa-eye"></i>
+                <span id="busuanzi_value_page_pv"></span>
+            </span>
+        
+    
+</div>
+
+        
+        
+        <div class="reading-meta">
+            <span>2343 字 · 6 分钟阅读</span>
+            
+        </div>
+        
+        
+    </div>
+    
+    
+    <details class="mobile-toc">
+        <summary>文章目录</summary>
+        <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%88%9D%E8%B5%9B"><span class="toc-text">初赛</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Demo-%E6%9E%B6%E6%9E%84"><span class="toc-text">Demo 架构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AD%98%E5%9C%A8%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text">存在的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E8%BF%9B%E8%A1%8C%E4%BC%98%E5%8C%96"><span class="toc-text">如何进行优化</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%81%87%E5%88%B0%E7%9A%84%E7%93%B6%E9%A2%88"><span class="toc-text">遇到的瓶颈</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B0%E7%9A%84%E6%9E%B6%E6%9E%84"><span class="toc-text">新的架构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%B4%A2%E5%BC%95%E5%B1%82"><span class="toc-text">索引层</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AD%98%E5%82%A8%E7%AE%A1%E7%90%86%E5%B1%82"><span class="toc-text">存储管理层</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B0%E6%9E%B6%E6%9E%84%E6%89%80%E5%B8%A6%E6%9D%A5%E7%9A%84%E6%80%A7%E8%83%BD"><span class="toc-text">新架构所带来的性能</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B9%B6%E5%8F%91%E7%9A%84%E8%AE%BE%E8%AE%A1"><span class="toc-text">并发的设计</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%B4%A2%E5%BC%95%E7%9A%84%E8%AE%BE%E8%AE%A1"><span class="toc-text">索引的设计</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%A4%8D%E8%B5%9B"><span class="toc-text">复赛</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9E%B6%E6%9E%84%E4%BF%AE%E6%94%B9"><span class="toc-text">架构修改</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%BC%82%E6%AD%A5%E8%AE%BE%E8%AE%A1"><span class="toc-text">多线程异步设计</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%B4%A2%E5%BC%95%E4%BC%98%E5%8C%96"><span class="toc-text">索引优化</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8F%92%E5%85%A5%E8%BF%87%E7%A8%8B"><span class="toc-text">插入过程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9F%A5%E6%89%BE%E8%BF%87%E7%A8%8B"><span class="toc-text">查找过程</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9"><span class="toc-text">数据压缩</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AF%BB%E5%86%99%E7%83%AD%E7%82%B9"><span class="toc-text">读写热点</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%9C%80%E7%BB%88%E6%9E%B6%E6%9E%84"><span class="toc-text">最终架构</span></a></li></ol>
+    </details>
+    
+    <div class="post-body post-content" data-reader="{&quot;toc&quot;:true,&quot;resume&quot;:true,&quot;copy_code&quot;:true,&quot;fold_lines&quot;:24,&quot;copy_heading&quot;:true,&quot;images&quot;:true}"
+         data-labels="[&quot;复制代码&quot;,&quot;已复制&quot;,&quot;复制失败&quot;,&quot;展开代码&quot;,&quot;收起代码&quot;,&quot;复制章节链接&quot;,&quot;继续上次阅读&quot;,&quot;忽略&quot;,&quot;图片加载失败&quot;]">
+        <p>官网链接：<a target="_blank" rel="noopener" href="https://tianchi.aliyun.com/competition/entrance/531979/introduction?spm=a2c22.12281925.0.0.1e557137HsIUXu">第四届全球数据库大赛赛道1：云原生共享内存数据库性能优化<span class="external-link-icon" aria-hidden="true">↗</span></a></p>
+<p>最终结果 QPS：百万级别</p>
+<h1 id="初赛"><a href="#初赛" class="headerlink" title="初赛"></a>初赛</h1><p>初赛要求实现一个支持远程内存池的高性能数据库。我们提供以下的运行环境（共两个节点：节点 A 和节点 B。节点 A 包含 16 vCPU和 8 GB内存，节点B 包含 4 vCPU 和 32 GB 的远程内存池，节点 A 和节点 B 之间通过 eRDMA 互联）。</p>
+<p>选手需要实现一个高效的 kv 存储引擎，支持 Write、Read 接口。测试程序将部署在节点 A 上，因此选手程序需要优先利用节点 A 的内存。当内存不足时，选手程序需要支持通过 eRDMA 访问节点 B 32 GB 的远程内存池。虽然 RDMA 编程与传统网络编程有非常多的相似之处，但考虑到很多选手未接触过 RDMA，我们会提供 Sample Codes（包含 eRDMA 实现和接口标准），实现节点 A 和节点 B 的 RDMA 互联，支持基本的内存读写操作。</p>
+<p>引擎使用的本地内存和远端内存限制在 8 GB 和 32 GB。 每个线程分别插入 12 M 个Key大小为 16 Bytes，Value为 128 Bytes的 KV 对象，接着以 7 ：1 的读写比例访问调用 64 M 次。数据符合 Zipfian 热点分布，其中 90% 的读访问具有热点的特征，大部分的读访问集中在少量的 Key 上面。</p>
+<p>初赛：Write、Read 接口</p>
+<p>复赛：Delete 接口</p>
+<h2 id="Demo-架构"><a href="#Demo-架构" class="headerlink" title="Demo 架构"></a>Demo 架构</h2><p><img src="/2023/03/31/activity/2022%E7%AC%AC%E5%9B%9B%E5%B1%8A%E5%85%A8%E7%90%83%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%A7%E8%B5%9B%E8%B5%9B%E9%81%931/index/demo.webp" alt="demo" loading="lazy" decoding="async"></p>
+<p>Local Engine 由索引、远程内存管理模块和 RDMA 通信模块组成。</p>
+<p>Remote Engine 由 RDMA 通信模块和内存管理模块组成。</p>
+<p>Demo 是一种 K/V 分离架构，将 Key 及索引保存在本地节点，将 Value 保存在远程内存池中，通过远程内存地址进行读写。</p>
+<h2 id="存在的问题"><a href="#存在的问题" class="headerlink" title="存在的问题"></a>存在的问题</h2><p>在性能上，首先，并发性能弱，虽然为索引做了 Hash 分区，但是远程内存管理模块和 RDMA 模块都不支持多线程同时操作。</p>
+<p>其次，RDMA 通信开销大。每条 K/V 数据的读写都需要进行一次 RDMA 通信，通信次数过高。而在内存开销上，其使用的索引需要的内存超过了本地的 8GB 内存，也就无法在测试平台运行。</p>
+<h2 id="如何进行优化"><a href="#如何进行优化" class="headerlink" title="如何进行优化"></a>如何进行优化</h2><ol>
+<li>减少索引的内存占用。我们在初赛前期，选用了 HAT-trie 这样一个前缀树方案作为索引。</li>
+<li>其次优化了部分并发，将 RDMA 模块也分为了多个实例，根据 Hash 进行分区，提高了并发度。</li>
+<li>最后我们队伍也是最快出分的几支队伍之一。</li>
+</ol>
+<h2 id="遇到的瓶颈"><a href="#遇到的瓶颈" class="headerlink" title="遇到的瓶颈"></a>遇到的瓶颈</h2><p>但是，我们很快到达了性能瓶颈，我们在 Demo 的架构上不断进行修改，例如使用 LRU 缓存、批量写数据等，但效果都不好。我们在这个分数段挣扎了半个月之久。</p>
+<p>RDMA 的特性可以看到其写 128  字节大小数据块和写 4K 字节数据块的延迟基本是一样的。 </p>
+<p>应用程序使用 RDMA 传输的不应该是消息，而应该是数据，整页整页的数据。这和传统的 TCP/IP 协议下的通信是完全不同的。</p>
+<p>设计出了一个新的基于 RDMA 的 KV 存储架构 </p>
+<ul>
+<li>以页为单位进行远程内存读写</li>
+<li>将本地空闲的内存作为页缓存</li>
+</ul>
+<h2 id="新的架构"><a href="#新的架构" class="headerlink" title="新的架构"></a>新的架构</h2><p>首先我们对于 key 做了 hash，分为不同的 Shard 做并发。</p>
+<p><img src="/2023/03/31/activity/2022%E7%AC%AC%E5%9B%9B%E5%B1%8A%E5%85%A8%E7%90%83%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%A7%E8%B5%9B%E8%B5%9B%E9%81%931/index/shard.webp" alt="shard" loading="lazy" decoding="async"></p>
+<p>而在每一个 Shard 内部</p>
+<p><img src="/2023/03/31/activity/2022%E7%AC%AC%E5%9B%9B%E5%B1%8A%E5%85%A8%E7%90%83%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%A7%E8%B5%9B%E8%B5%9B%E9%81%931/index/%E5%86%85%E9%83%A8.webp" alt="内部" loading="lazy" decoding="async"></p>
+<p>在 Shard 内部，有多个模块，我们将这些模块分为索引层和存储管理层。</p>
+<h3 id="索引层"><a href="#索引层" class="headerlink" title="索引层"></a>索引层</h3><p>Index 是数据的索引，索引存储每个 KV entry 的元数据，包括 Value 所在的 Page_id，在<br>Page 中的偏移量和 Value 的长度</p>
+<p>我们对数据进行了分页管理，所以我们需要这样一个页表，页表会记录该页在远程内存中的起始地址，记录这块地址的 rkey，并且如果该页被本地缓存了的话，会记录其在本地的 frame id</p>
+<h3 id="存储管理层"><a href="#存储管理层" class="headerlink" title="存储管理层"></a>存储管理层</h3><p>Frame 页帧，即数据页在本地的缓存，Value 所在的页面如果在本地缓存中，则通过 frame_id + 偏移量读取 Value，</p>
+<p>如果不在本地缓存中，则通过 RDMA 通信层从远程内存中将页面读取到本地缓存。</p>
+<p>Cache replacement 是缓存淘汰算法，其根据淘汰算法选择被淘汰的页面。</p>
+<p>Write Cache 是用于写新数据的流程，其在一页数据被写满后，向远程节点申请一块新的内存，并将数据写进去。</p>
+<h2 id="新架构所带来的性能"><a href="#新架构所带来的性能" class="headerlink" title="新架构所带来的性能"></a>新架构所带来的性能</h2><p>在实现了新架构后，性能得到了极大的提高，到达了 demo 性能的 20 倍左右。这证明了我们团队目前设计的方向是正确的，但是想要达到更好的成绩，我们需要更多更为细致的努力。</p>
+<p>我们做了以下几方面的努力，包括并发的设计，索引结构的设计，RDMA 的优化，淘汰策略优化，KV/Cache 的设计。这里我们只介绍前两个。 </p>
+<h3 id="并发的设计"><a href="#并发的设计" class="headerlink" title="并发的设计"></a>并发的设计</h3><p>shard 级别的并发已经不能够满足需求了，需要做到更加细粒度的并发。于是我们为 Shard 内每个模块单独设计了并发控制，并使用原子变量等方式减少并发的开销。</p>
+<ul>
+<li>索引：使用分段锁进行并发</li>
+<li>Page Table：为每个 Page 做细粒度的并发</li>
+<li>Write Cache：使用原子变量进行并发 append</li>
+<li>Frame Manager：依靠 Page Table 的锁做并发。</li>
+</ul>
+<h3 id="索引的设计"><a href="#索引的设计" class="headerlink" title="索引的设计"></a>索引的设计</h3><ul>
+<li>我们考虑两个要素：性能和内存消耗。索引的性能会影响 K/V 数据读写的速度，而索引的内存消耗越少，我们就能将更多的数据缓存在本地节点，同样能提高性能。</li>
+<li>在初赛以及复赛阶段，我们调研了许多不同类型的索引实现，把重点主要放在了两类索引上：哈希索引和前缀树索引</li>
+<li>初赛采用了简单哈希</li>
+</ul>
+<h1 id="复赛"><a href="#复赛" class="headerlink" title="复赛"></a>复赛</h1><p>复赛增加了对数据进行加密的需求。在云计算时代，数据的安全性至关重要，要求内存中的 Value 处于加密状态，满足云数据库安全方面的需求。其次，复赛需要实现 Delete 接口。模拟共享内存池按需使用回收的效果。第三，复赛增加了对变长 Value 的支持。复赛的 Value 大小为 80-1024 字节，并且会有 Value 的变长更新。</p>
+<h2 id="架构修改"><a href="#架构修改" class="headerlink" title="架构修改"></a>架构修改</h2><p>第一部分是数据加密上的修改。在数据加密的实现上我们依托于 “Intel Ice Lake 第三代可拓展处理器” 和 Intel IPP-Crypto 库，很快的实现了数据加密功能，并且获得了非常强的加解密性能。而在架构上，我们将加密模块放在最上层，使数据更加安全。</p>
+<p>在删除数据的实现上，我们采用的是==类似 mysql optimize table 的方式， 也就是在进行删除 K/V 操作时，并不会直接将数据从远程内存池中删除，而是为数据打上删除标记。==而后，我们在远程内存管理模块加入了 optimize table 的触发机制，当远程内存的使用达到一定比例时，触发 optimize table 动作，对数据进行实际删除。</p>
+<h2 id="多线程异步设计"><a href="#多线程异步设计" class="headerlink" title="多线程异步设计"></a>多线程异步设计</h2><p><img src="/2023/03/31/activity/2022%E7%AC%AC%E5%9B%9B%E5%B1%8A%E5%85%A8%E7%90%83%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%A7%E8%B5%9B%E8%B5%9B%E9%81%931/index/%E5%A4%9A%E7%BA%BF%E7%A8%8B.webp" alt="多线程" loading="lazy" decoding="async"></p>
+<p>异步将数据写到远程内存： </p>
+<ul>
+<li>主线程从 Buffer 池中获取一块 Buffer 用于写数据</li>
+<li>当前 Buffer 写满后，将写 Buffer 到内存池的任务加入任务队列，然后从 Buffer 池中获取一块新 Buffer</li>
+<li>Write Buffer 任务将被线程池中的工作线程执行，调用 RDMA Write 将 Buffer 数据写入远端</li>
+<li>完成后工作线程将 Buffer 清空，并放回 Buffer 池中</li>
+</ul>
+<h2 id="索引优化"><a href="#索引优化" class="headerlink" title="索引优化"></a>索引优化</h2><p>在索引的设计上，我们借鉴了 Google 的 Faster 这篇论文提出的 Hash 索引结构，结合我们实际的理解和需求进行了改进。</p>
+<p>我们设计了这样一个Hash 索引结构，其有两个特点： </p>
+<ul>
+<li>Cache友好–64 字节</li>
+<li>无锁并发–CAS</li>
+</ul>
+<p>具体结构是这样的：</p>
+<p><img src="/2023/03/31/activity/2022%E7%AC%AC%E5%9B%9B%E5%B1%8A%E5%85%A8%E7%90%83%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%A7%E8%B5%9B%E8%B5%9B%E9%81%931/index/%E7%B4%A2%E5%BC%95.webp" alt="索引" loading="lazy" decoding="async"></p>
+<p>Hash Table 由一个个的 Bucket 组成，每个 Bucket 为 64 字节，而一个 Bucket 内部是 7 个 Entry，每个 Entry 长度为 8 字节，最后一个 Entry 用来指向下一个 Bucket。</p>
+<p>Entry中会存放 1bit 探测位，40 bit Tag ，和 23 bit Offset。该 Offset 会指向 K/V 数组。 </p>
+<h3 id="插入过程"><a href="#插入过程" class="headerlink" title="插入过程"></a>插入过程</h3><p>在插入的时候，首先将 KV 数据写入 K/V 数组，然后根据 Hash 值找到对应的 Bucket，遍历<br>Bucket 中的 Entry，找到未使用的Entry，将哈希值的 低 40 位写入 Tag，将 KV 数据在数组的偏移量写入 Offset。</p>
+<h3 id="查找过程"><a href="#查找过程" class="headerlink" title="查找过程"></a>查找过程</h3><p>在查找的时候，根据 Hash 值定位到Bucket，遍历 Bucket 找到 Entry，然后找到 K/V 数据。</p>
+<h2 id="数据压缩"><a href="#数据压缩" class="headerlink" title="数据压缩"></a>数据压缩</h2><ul>
+<li>游程编码</li>
+<li>通用压缩</li>
+</ul>
+<h2 id="读写热点"><a href="#读写热点" class="headerlink" title="读写热点"></a>读写热点</h2><p>针对读，设计了 KV Cache。针对写，设计了 Write Cache。</p>
+<h1 id="最终架构"><a href="#最终架构" class="headerlink" title="最终架构"></a>最终架构</h1><p><img src="/2023/03/31/activity/2022%E7%AC%AC%E5%9B%9B%E5%B1%8A%E5%85%A8%E7%90%83%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%A7%E8%B5%9B%E8%B5%9B%E9%81%931/index/%E6%9E%B6%E6%9E%84.webp" alt="架构" loading="lazy" decoding="async"></p>
+<blockquote>
+<p>PS：第一名</p>
+</blockquote>
+
+    </div>
+    
+    <div class="post-footer">
+        <div>
+            
+                转载声明：商业转载请联系作者获得授权，非商业转载请注明出处。
+            
+        </div>
+        <div>
+            
+        </div>
+    </div>
+</article>
+
+
+
+<section class="qing-related">
+    <h2>相关文章</h2>
+    <a href="/2024/05/14/activity/2023%E5%BC%80%E6%BA%90%E4%B9%8B%E5%A4%8F/index/">开源之夏2023—从0到1的夏天</a><a href="/2024/03/30/activity/2023%E4%BA%91%E5%8E%9F%E7%94%9F%E7%BC%96%E7%A8%8B%E6%8C%91%E6%88%98%E8%B5%9B1/index/">2023云原生编程挑战赛1：针对 Serverless 场景冷启动问题的弹性优化</a>
+</section>
+
+<script defer src="/js/reader.js"></script>
+<div class="article-nav prev-next-wrap clearfix">
+    
+        <a href="/2024/03/15/random-chat/2023%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/index/" class="pre-post btn btn-default" title='砥砺前行中的梦幻旅程-2023年度总结'>
+            <i class="fa fa-angle-left fa-fw"></i><span class="d-md-none">上一篇</span>
+            <span class="d-none d-md-inline">砥砺前行中的梦幻旅程-2023年度总结</span>
+        </a>
+    
+    
+</div>
+
+
+    <div id="comments">
+        
+	
+  <script id="dsq-count-scr" src="https://onepoint-1.disqus.com/count.js" async></script>
+
+
+<div id="disqus_thread">
+  <noscript>Please enable JavaScript to view the <a target="_blank" rel="noopener" href="//disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+</div>
+
+<script type="text/javascript">
+  if (document.getElementById('disqus_thread')) {
+    var disqus_config = function () {
+      this.page.url = 'http://onepoint.link/2023/03/31/activity/2022%E7%AC%AC%E5%9B%9B%E5%B1%8A%E5%85%A8%E7%90%83%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%A7%E8%B5%9B%E8%B5%9B%E9%81%931/index/';
+      this.page.identifier = '2023/03/31/activity/2022第四届全球数据库大赛赛道1/index/';
+      this.page.title = '第四届全球数据库大赛赛道1：云原生共享内存数据库性能优化';
+    };
+    (function(){
+      var d = document,
+          s = d.createElement('script');
+      s.async = true;
+      s.src = 'https://onepoint-1.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', '' + +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  }
+</script>
+
+
+
+
+
+    </div>
+
+
+
+
+                </main>
+                
+                    <aside id="article-toc" role="navigation" aria-label="文章目录" class="col-md-4">
+    <div class="widget">
+        <h3 class="title">文章目录</h3>
+        <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%88%9D%E8%B5%9B"><span class="toc-text">初赛</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Demo-%E6%9E%B6%E6%9E%84"><span class="toc-text">Demo 架构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AD%98%E5%9C%A8%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text">存在的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E8%BF%9B%E8%A1%8C%E4%BC%98%E5%8C%96"><span class="toc-text">如何进行优化</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%81%87%E5%88%B0%E7%9A%84%E7%93%B6%E9%A2%88"><span class="toc-text">遇到的瓶颈</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B0%E7%9A%84%E6%9E%B6%E6%9E%84"><span class="toc-text">新的架构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%B4%A2%E5%BC%95%E5%B1%82"><span class="toc-text">索引层</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AD%98%E5%82%A8%E7%AE%A1%E7%90%86%E5%B1%82"><span class="toc-text">存储管理层</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B0%E6%9E%B6%E6%9E%84%E6%89%80%E5%B8%A6%E6%9D%A5%E7%9A%84%E6%80%A7%E8%83%BD"><span class="toc-text">新架构所带来的性能</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B9%B6%E5%8F%91%E7%9A%84%E8%AE%BE%E8%AE%A1"><span class="toc-text">并发的设计</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%B4%A2%E5%BC%95%E7%9A%84%E8%AE%BE%E8%AE%A1"><span class="toc-text">索引的设计</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%A4%8D%E8%B5%9B"><span class="toc-text">复赛</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9E%B6%E6%9E%84%E4%BF%AE%E6%94%B9"><span class="toc-text">架构修改</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%BC%82%E6%AD%A5%E8%AE%BE%E8%AE%A1"><span class="toc-text">多线程异步设计</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%B4%A2%E5%BC%95%E4%BC%98%E5%8C%96"><span class="toc-text">索引优化</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8F%92%E5%85%A5%E8%BF%87%E7%A8%8B"><span class="toc-text">插入过程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9F%A5%E6%89%BE%E8%BF%87%E7%A8%8B"><span class="toc-text">查找过程</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9"><span class="toc-text">数据压缩</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AF%BB%E5%86%99%E7%83%AD%E7%82%B9"><span class="toc-text">读写热点</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%9C%80%E7%BB%88%E6%9E%B6%E6%9E%84"><span class="toc-text">最终架构</span></a></li></ol>
+    </div>
+</aside>
+
+                
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+    <div class="container">
+        <div class="row">
+        </div>
+    </div>
+</footer>
+
+<a id="back-to-top" class="icon-btn hide">
+	<i class="fa fa-chevron-up"></i>
+</a>
+
+
+
+
+    <div class="copyright">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="qing-total">6 篇文章 · 8,438 字 · 1372 天创作历程</div>
+                <div class="busuanzi">
+    
+        访问量:
+        <strong id="busuanzi_value_site_pv">
+            <i class="fa fa-spinner fa-spin"></i>
+        </strong>
+        &nbsp; | &nbsp;
+        访客数:
+        <strong id="busuanzi_value_site_uv">
+            <i class="fa fa-spinner fa-spin"></i>
+        </strong>
+    
+</div>
+
+            </div>
+            <div class="col-sm-12">
+                <span>Copyright &copy; 2027
+                </span> |
+                <span>
+                    Powered by <a href="//hexo.io" class="copyright-links" target="_blank" rel="nofollow">Hexo</a>
+                </span> |
+                <span>
+                    Theme by <a href="https://github.com/merrier/hexo-theme-qing" class="copyright-links" target="_blank" rel="nofollow">Qing</a>
+                </span>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+<script src="/js/dark-mode.js"></script>
+
+
+<script src="/js/app.js?rev=@@hash.js"></script>
+
+
+<!-- medium-zoom -->
+<script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.2/dist/medium-zoom.min.js"></script>
+
+</body>
+</html>
