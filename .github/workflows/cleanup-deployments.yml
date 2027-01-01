@@ -1,9 +1,13 @@
 name: Cleanup Old Deployments
 
 on:
-  workflow_dispatch: # 手动触发
+  # 每月 1 号 UTC 时间凌晨 2 点（北京时间上午 10 点）自动执行
+  schedule:
+    - cron: '0 2 1 * *' 
+  # 保留手动触发按钮，方便你随时测试
+  workflow_dispatch: 
 
-# 关键：必须声明 deployments 写权限
+# 声明拥有删除部署记录的权限
 permissions:
   deployments: write
 
@@ -14,6 +18,9 @@ jobs:
       - name: Delete deployments
         uses: strumwolf/delete-deployment-environment@v2
         with:
-          token: ${{ secrets.GITHUB_TOKEN }} # 有了上面的 permissions，这里用 GITHUB_TOKEN 就够了
+          # 直接使用系统自动生成的临时 Token，无需手动配置
+          token: ${{ secrets.GITHUB_TOKEN }} 
+          # 指定清理 GitHub Pages 的部署环境
           environment: github-pages
-          onlyRemoveDeployments: true # 只删除部署记录，不删除 environment 本身
+          # 只删除部署记录，不删除环境本身
+          onlyRemoveDeployments: true 
